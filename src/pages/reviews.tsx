@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { FaWhatsapp, FaFacebook, FaInstagram, FaTiktok, FaXTwitter } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/logo";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -30,7 +31,6 @@ const SOCIAL_LINKS = {
 };
 
 const programOptions = [
-  "Computers & Digital",
   "Animal Production",
   "Plant Production",
   "Horticulture",
@@ -51,7 +51,6 @@ type ReviewEntry = {
 const seedReviews: ReviewEntry[] = [
   { id: "seed-1", name: "Nomvula Dlamini", program: "Plant Production", rating: 5, quote: "Started my own vegetable production business supplying local markets. This program changed everything.", date: "2024", seeded: true },
   { id: "seed-2", name: "Sipho Khumalo", program: "Horticulture", rating: 5, quote: "I learned practical horticulture skills and now grow and supply fresh produce full-time.", date: "2024", seeded: true },
-  { id: "seed-3", name: "Thandi Mokoena", program: "Computers & Digital", rating: 5, quote: "Got a data-entry job at a local clinic thanks to the digital literacy classes.", date: "2025", seeded: true },
   { id: "seed-4", name: "Bongani Sithole", program: "Animal Production", rating: 4, quote: "I now run a small livestock and poultry operation and support my family.", date: "2025", seeded: true },
 ];
 
@@ -176,9 +175,7 @@ export default function Reviews() {
       <header className="w-full border-b bg-background/90 backdrop-blur-md sticky top-0 z-40">
         <div className="container mx-auto px-4 md:px-6 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-display font-bold">
-              V
-            </div>
+            <Logo className="w-9 h-9" />
             <span className="font-display font-bold text-lg hidden sm:inline-block">Vhumatshelo</span>
           </Link>
           <Link
@@ -365,9 +362,7 @@ export default function Reviews() {
           <div className="grid md:grid-cols-3 gap-8 items-start mb-8">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-display font-bold">
-                  V
-                </div>
+                <Logo className="w-8 h-8" />
                 <span className="font-display font-bold text-xl">Vhumatshelo</span>
               </div>
               <p className="text-white/60 text-sm max-w-sm mb-6">
