@@ -27,6 +27,8 @@ import {
 import { FaWhatsapp, FaFacebook, FaInstagram, FaTiktok, FaXTwitter } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
+import { Partners } from "@/components/partners";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -207,21 +209,25 @@ export default function Home() {
             <span className="font-display font-bold text-xl hidden sm:inline-block">Vhumatshelo</span>
           </div>
           
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-4 lg:gap-8 whitespace-nowrap">
             <button onClick={() => scrollTo("about")} className="text-sm font-medium hover:text-primary transition-colors">About Us</button>
             <button onClick={() => scrollTo("programs")} className="text-sm font-medium hover:text-primary transition-colors">Programs</button>
             <button onClick={() => scrollTo("why-us")} className="text-sm font-medium hover:text-primary transition-colors">Why Us</button>
             <button onClick={() => scrollTo("faq")} className="text-sm font-medium hover:text-primary transition-colors">FAQ</button>
             <Link href="/reviews" className="text-sm font-medium hover:text-primary transition-colors">Reviews</Link>
             <Button onClick={() => scrollTo("contact")} className="rounded-full px-6 font-medium">Join a Program</Button>
+            <ThemeToggle />
           </nav>
 
-          <button 
-            className="md:hidden p-2 text-foreground"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <div className="flex items-center gap-2 md:hidden">
+            <ThemeToggle />
+            <button 
+              className="p-2 text-foreground"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -311,7 +317,7 @@ export default function Home() {
         </section>
 
         {/* Section 2: About / Mission */}
-        <section id="about" className="py-20 md:py-32 bg-foreground text-background mesh-glow overflow-hidden">
+        <section id="about" className="py-20 md:py-32 bg-deep text-deep-foreground mesh-glow overflow-hidden">
           <div className="container mx-auto px-4 md:px-6">
             <div className="grid lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-5">
@@ -451,7 +457,7 @@ export default function Home() {
                 {/* Certificate Preview Div */}
                 <div id="sample-certificate" className="bg-white p-8 border-[12px] border-double border-muted shadow-lg text-center relative max-w-[500px] mx-auto overflow-hidden">
                   <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
-                  <div className="border border-border/50 p-6 h-full flex flex-col justify-center items-center">
+                  <div className="light-scope text-foreground border border-border/50 p-6 h-full flex flex-col justify-center items-center">
                     <Logo className="w-12 h-12 mb-4" />
                     <h4 className="text-2xl font-serif text-foreground mb-2">Certificate of Completion</h4>
                     <p className="text-sm text-muted-foreground mb-6 uppercase tracking-widest">Vhumatshelo Skills Development</p>
@@ -470,7 +476,7 @@ export default function Home() {
         </section>
 
         {/* Section: Testimonials */}
-        <section className="py-20 md:py-32 bg-foreground text-background mesh-glow overflow-hidden">
+        <section className="py-20 md:py-32 bg-deep text-deep-foreground mesh-glow overflow-hidden">
           <div className="container mx-auto px-4 md:px-6">
             <div className="text-center max-w-2xl mx-auto mb-16">
               <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">Community Success Stories</h2>
@@ -617,16 +623,7 @@ export default function Home() {
         <section className="py-16 bg-muted/30 border-y">
           <div className="container mx-auto px-4 md:px-6">
             <h3 className="text-center text-sm uppercase tracking-widest font-bold text-muted-foreground mb-8">Our Partners & Supporters</h3>
-            <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60">
-              <div className="text-xl font-display font-black text-foreground">Department of Labour</div>
-              <div className="text-xl font-display font-black text-foreground tracking-tighter">SASSETA</div>
-              <div className="text-xl font-serif font-bold text-foreground">Gauteng TVET</div>
-              <div className="text-lg font-sans font-bold text-foreground flex flex-col leading-none">
-                <span>Community Dev</span>
-                <span>Foundation</span>
-              </div>
-              <div className="text-xl font-display font-bold text-foreground italic">SETA South Africa</div>
-            </div>
+            <Partners />
           </div>
         </section>
 
@@ -850,7 +847,7 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-foreground text-background py-12 border-t border-white/10">
+      <footer className="bg-deep text-deep-foreground py-12 border-t border-white/10">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-4 gap-8 items-start mb-8">
             <div className="md:col-span-2">
