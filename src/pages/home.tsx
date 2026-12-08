@@ -38,6 +38,9 @@ const SOCIAL_LINKS = {
   twitter: "https://x.com/vhumatshelodev",
 };
 
+const WHATSAPP_NUMBER = "27766245113";
+const CONTACT_EMAIL = "Vhumatshelodevelopment@gmail.com";
+
 const programs = [
   {
     title: "Animal Production",
@@ -130,6 +133,31 @@ export default function Home() {
       element.scrollIntoView({ behavior: "smooth" });
     }
     setMobileMenuOpen(false);
+  };
+
+  const handleContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const get = (key: string) => String(data.get(key) ?? "").trim();
+    const channel = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value");
+
+    const text = [
+      "Hello Vhumatshelo, I would like to find out more about your programs.",
+      "",
+      `Name: ${get("firstName")} ${get("lastName")}`,
+      `Email: ${get("email")}`,
+      `Program: ${get("program")}`,
+      get("message") && `Message: ${get("message")}`,
+    ]
+      .filter((line) => line !== "")
+      .join("\n");
+
+    if (channel === "email") {
+      const subject = encodeURIComponent(`Enquiry: ${get("program")}`);
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(text)}`;
+    } else {
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    }
   };
 
   const printCertificate = () => {
@@ -770,26 +798,26 @@ export default function Home() {
                 transition={{ duration: 0.5 }}
                 className="bg-card border rounded-3xl p-8 shadow-sm lg:sticky lg:top-24"
               >
-                <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+                <form className="space-y-6" onSubmit={handleContactSubmit}>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <label className="text-sm font-medium">First Name</label>
-                      <Input placeholder="John" className="h-12 bg-muted/50" />
+                      <Input name="firstName" required placeholder="John" className="h-12 bg-muted/50" />
                     </div>
                     <div className="space-y-2">
                       <label className="text-sm font-medium">Last Name</label>
-                      <Input placeholder="Doe" className="h-12 bg-muted/50" />
+                      <Input name="lastName" required placeholder="Doe" className="h-12 bg-muted/50" />
                     </div>
                   </div>
                   
                   <div className="space-y-2">
                     <label className="text-sm font-medium">Email Address</label>
-                    <Input type="email" placeholder="john@example.com" className="h-12 bg-muted/50" />
+                    <Input name="email" type="email" required placeholder="john@example.com" className="h-12 bg-muted/50" />
                   </div>
 
                   <div className="space-y-2">
                     <label className="text-sm font-medium">Program of Interest</label>
-                    <select className="w-full h-12 px-3 rounded-md border border-input bg-muted/50 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" defaultValue="">
+                    <select name="program" required className="w-full h-12 px-3 rounded-md border border-input bg-muted/50 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" defaultValue="">
                       <option value="" disabled>Select a program...</option>
                       {programs.map(p => (
                         <option key={p.title} value={p.title}>{p.title}</option>
@@ -799,12 +827,20 @@ export default function Home() {
 
                   <div className="space-y-2">
                     <label className="text-sm font-medium">Message</label>
-                    <Textarea placeholder="Tell us a bit about why you want to join..." className="min-h-[120px] bg-muted/50 resize-none" />
+                    <Textarea name="message" placeholder="Tell us a bit about why you want to join..." className="min-h-[120px] bg-muted/50 resize-none" />
                   </div>
 
-                  <Button type="submit" className="w-full h-12 text-base font-bold rounded-xl">
-                    Send Message
-                  </Button>
+                  <div className="space-y-3">
+                    <Button type="submit" value="whatsapp" className="w-full h-12 text-base font-bold rounded-xl">
+                      <FaWhatsapp className="mr-2" size={20} /> Send via WhatsApp
+                    </Button>
+                    <Button type="submit" value="email" variant="outline" className="w-full h-12 text-base font-bold rounded-xl">
+                      <Mail className="mr-2" size={20} /> Send by Email
+                    </Button>
+                    <p className="text-xs text-muted-foreground text-center">
+                      Your message opens ready to send. Press send in WhatsApp or your email app to deliver it.
+                    </p>
+                  </div>
                 </form>
               </motion.div>
 
