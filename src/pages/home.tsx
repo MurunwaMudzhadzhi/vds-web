@@ -309,7 +309,7 @@ export default function Home() {
                     </div>
                     <p className="font-display font-bold text-2xl">100%</p>
                   </div>
-                  <p className="text-sm text-muted-foreground font-medium">HANDS-ON PRACTICAL TRAINING FOR WORK PLACE SKILLS AND ENTRPRENEURSHIP</p>
+                  <p className="text-sm text-muted-foreground font-medium">HANDS-ON PRACTICAL TRAINING FOR WORK PLACE SKILLS AND ENTREPRENEURSHIP</p>
                 </div>
               </motion.div>
             </div>
