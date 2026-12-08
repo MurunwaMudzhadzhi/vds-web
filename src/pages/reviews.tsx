@@ -14,6 +14,7 @@ import {
 import { FaWhatsapp, FaFacebook, FaInstagram, FaTiktok, FaXTwitter } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -185,12 +186,13 @@ export default function Reviews() {
             <ArrowLeft size={16} />
             Back to home
           </Link>
+          <ThemeToggle className="ml-3" />
         </div>
       </header>
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="relative py-16 md:py-24 field-pattern overflow-hidden bg-foreground text-background">
+        <section className="relative py-16 md:py-24 field-pattern overflow-hidden bg-deep text-deep-foreground">
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-primary/25 to-transparent" />
           <div className="container mx-auto px-4 md:px-6 text-center max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/15 text-secondary font-medium text-sm mb-6">
@@ -357,7 +359,7 @@ export default function Reviews() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-foreground text-background py-12 border-t border-white/10">
+      <footer className="bg-deep text-deep-foreground py-12 border-t border-white/10">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-3 gap-8 items-start mb-8">
             <div>
