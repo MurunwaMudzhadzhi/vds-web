@@ -7,7 +7,6 @@ const PARTNERS = [
   { name: "SASSETA", logo: "/partners/sasseta.png" },
   { name: "Gauteng TVET", logo: "/partners/gauteng-tvet.png" },
   { name: "Community Dev Foundation", logo: "/partners/community-dev.png" },
-  { name: "SETA South Africa", logo: "/partners/seta.png" },
 ];
 
 function PartnerLogo({ name, logo }: (typeof PARTNERS)[number]) {
