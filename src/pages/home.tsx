@@ -6,7 +6,6 @@ import {
   X, 
   ArrowRight, 
   Wrench, 
-  Monitor, 
   Bird, 
   Sprout,
   Leaf,
@@ -27,6 +26,7 @@ import {
 } from "lucide-react";
 import { FaWhatsapp, FaFacebook, FaInstagram, FaTiktok, FaXTwitter } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/logo";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -39,13 +39,6 @@ const SOCIAL_LINKS = {
 };
 
 const programs = [
-  {
-    title: "Computers & Digital",
-    description: "Essential digital literacy and basic computing skills to connect you to the modern economy and job market.",
-    icon: Monitor,
-    image: "/images/computers.png",
-    color: "bg-accent/10 text-accent"
-  },
   {
     title: "Animal Production",
     description: "A verified qualification teaching modern, sustainable animal and poultry production and agribusiness management.",
@@ -86,13 +79,11 @@ const programs = [
 const testimonials = [
   { name: "Nomvula Dlamini", age: 34, program: "Plant Production", quote: "Started my own vegetable production business supplying local markets. This program changed everything." },
   { name: "Sipho Khumalo", age: 27, program: "Horticulture", quote: "I learned practical horticulture skills and now grow and supply fresh produce full-time." },
-  { name: "Thandi Mokoena", age: 42, program: "Computers & Digital", quote: "Got a data-entry job at a local clinic thanks to the digital literacy classes." },
   { name: "Bongani Sithole", age: 29, program: "Animal Production", quote: "I now run a small livestock and poultry operation and support my family." },
 ];
 
 const newsItems = [
   { date: "July 2024", title: "Graduation Day 2024 — 47 New Certificates Awarded", image: "/images/news-graduation.png", excerpt: "Our biggest graduating class yet celebrates their achievements with family and community members." },
-  { date: "March 2025", title: "New Entrepreneurship Program Launching in 2025", image: "/images/news-entrepreneur.png", excerpt: "A new initiative to help our graduates turn their technical skills into sustainable small businesses." },
   { date: "June 2026", title: "From Seed to Harvest: Our Students Growing Fresh Produce", image: "/images/plant-production-3.jpg", excerpt: "Meet the graduates using their Plant Production and Horticulture training to grow food and income for their communities." },
 ];
 
@@ -184,9 +175,7 @@ export default function Home() {
       >
         <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-display font-bold text-xl">
-              V
-            </div>
+            <Logo className="w-10 h-10" />
             <span className="font-display font-bold text-xl hidden sm:inline-block">Vhumatshelo</span>
           </div>
           
@@ -230,7 +219,7 @@ export default function Home() {
       <main className="flex-1">
         
         {/* Section 1: Hero */}
-        <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden tech-grid circuit-lines mesh-glow">
+        <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden seed-pattern mesh-glow">
           <div className="absolute top-1/3 left-1/2 -z-10 w-[500px] h-[500px] bg-accent/10 rounded-full blur-3xl -translate-x-1/2"></div>
           
           <div className="container mx-auto px-4 md:px-6">
@@ -314,7 +303,7 @@ export default function Home() {
                   
                   <div className="flex gap-8">
                     <div>
-                      <p className="text-4xl font-display font-bold text-primary mb-1">5+</p>
+                      <p className="text-4xl font-display font-bold text-primary mb-1">4+</p>
                       <p className="text-sm text-white/60 uppercase tracking-wider font-semibold">Practical Skills</p>
                     </div>
                     <div>
@@ -435,7 +424,7 @@ export default function Home() {
                 <div id="sample-certificate" className="bg-white p-8 border-[12px] border-double border-muted shadow-lg text-center relative max-w-[500px] mx-auto overflow-hidden">
                   <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
                   <div className="border border-border/50 p-6 h-full flex flex-col justify-center items-center">
-                    <div className="w-12 h-12 bg-primary rounded-full mb-4 flex items-center justify-center text-white font-display font-bold text-xl">V</div>
+                    <Logo className="w-12 h-12 mb-4" />
                     <h4 className="text-2xl font-serif text-foreground mb-2">Certificate of Completion</h4>
                     <p className="text-sm text-muted-foreground mb-6 uppercase tracking-widest">Vhumatshelo Skills Development</p>
                     <p className="text-sm italic mb-2">This is to certify that</p>
@@ -459,7 +448,7 @@ export default function Home() {
               <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">Community Success Stories</h2>
               <p className="text-lg text-white/70">Hear from our recent graduates who are now using their skills to build better futures.</p>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid md:grid-cols-3 gap-6">
               {testimonials.map((t, i) => (
                 <motion.div 
                   key={i} 
@@ -623,7 +612,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
               {newsItems.map((news, i) => (
                 <motion.div 
                   key={i}
@@ -654,7 +643,7 @@ export default function Home() {
               <img src="/images/poultry-3.jpg" className="w-full h-48 md:h-64 object-cover rounded-2xl grayscale-[20%] hover:grayscale-0 transition-all" alt="Animal Production" />
               <img src="/images/mixed-farming.jpg" className="w-full h-48 md:h-64 object-cover rounded-2xl grayscale-[20%] hover:grayscale-0 transition-all md:-translate-y-8" alt="Mixed Farming" />
               <img src="/images/entrepreneurial-skills.webp" className="w-full h-48 md:h-64 object-cover rounded-2xl grayscale-[20%] hover:grayscale-0 transition-all" alt="Entrepreneurial Skills" />
-              <img src="/images/computers.png" className="w-full h-48 md:h-64 object-cover rounded-2xl grayscale-[20%] hover:grayscale-0 transition-all md:-translate-y-8" alt="Computers" />
+              <img src="/images/poultry-2.jpg" className="w-full h-48 md:h-64 object-cover rounded-2xl grayscale-[20%] hover:grayscale-0 transition-all md:-translate-y-8" alt="Poultry farming" />
             </div>
           </div>
         </section>
@@ -830,9 +819,7 @@ export default function Home() {
           <div className="grid md:grid-cols-4 gap-8 items-start mb-8">
             <div className="md:col-span-2">
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-display font-bold">
-                  V
-                </div>
+                <Logo className="w-8 h-8" />
                 <span className="font-display font-bold text-xl">Vhumatshelo</span>
               </div>
               <p className="text-white/60 text-sm max-w-sm mb-6">
@@ -858,7 +845,6 @@ export default function Home() {
             <div>
               <h4 className="font-display font-bold text-lg mb-4">Programs</h4>
               <ul className="space-y-2 text-white/60 text-sm">
-                <li>Computers & Digital</li>
                 <li>Animal Production</li>
                 <li>Plant Production</li>
                 <li>Horticulture</li>
